@@ -24,3 +24,29 @@ export const createPackage = async (packageData) => {
     // Return saved document
     return newPackage;
 };
+
+// Get all active packages
+export const getAllPackages = async () => {
+
+    const packages = await Package.find({
+        isActive: true
+    })
+        .select("name description price durationHours features")
+        .sort({ price: 1 })
+        .lean();
+
+    return packages;
+};
+
+// Get a single active package
+export const getPackageById = async (id) => {
+
+    const selectedPackage = await Package.findOne({
+        _id: id,
+        isActive: true
+    })
+        .select("name description price durationHours features")
+        .lean();
+
+    return selectedPackage;
+};

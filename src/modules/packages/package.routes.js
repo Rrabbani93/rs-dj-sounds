@@ -1,13 +1,20 @@
 import express from "express";
 
 import {
-    createPackageController
+    createPackageController,
+    getAllPackagesController,
+    getPackageByIdController
 } from "./package.controller.js";
 
-// Create router
 const router = express.Router();
 
-// Create a new package
+// Create package
 router.post("/", createPackageController);
+
+// Get all active packages
+router.get("/", getAllPackagesController);
+
+// Get single active package
+router.get("/:id", getPackageByIdController);
 
 export default router;
