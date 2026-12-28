@@ -57,6 +57,17 @@ const packageSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+// Prevent duplicate package names
+packageSchema.index(
+    { name: 1 },
+    {
+        unique: true,
+        collation: {
+            locale: "en",
+            strength: 2
+        }
+    }
+);
 
 // Create Mongoose model
 const Package = mongoose.model("Package", packageSchema);

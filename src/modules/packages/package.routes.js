@@ -3,18 +3,31 @@ import express from "express";
 import {
     createPackageController,
     getAllPackagesController,
-    getPackageByIdController
+    getPackageByIdController,
+    updatePackageController,
+    deactivatePackageController,
+    activatePackageController,
+    getAdminPackagesController
 } from "./package.controller.js";
 
 const router = express.Router();
 
-// Create package
-router.post("/", createPackageController);
-
-// Get all active packages
+// Customer routes
 router.get("/", getAllPackagesController);
 
-// Get single active package
+// Admin listing
+router.get("/admin", getAdminPackagesController);
+
+// Single active package
 router.get("/:id", getPackageByIdController);
+
+// Admin management routes
+router.post("/", createPackageController);
+
+router.patch("/:id", updatePackageController);
+
+router.delete("/:id", deactivatePackageController);
+
+router.patch("/:id/activate", activatePackageController);
 
 export default router;

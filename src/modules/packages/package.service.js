@@ -50,3 +50,46 @@ export const getPackageById = async (id) => {
 
     return selectedPackage;
 };
+
+// Update existing package
+export const updatePackage = async (id, updateData) => {
+
+    const updatedPackage = await Package.findByIdAndUpdate(
+        id,
+        { $set: updateData },
+        {
+            returnDocument: "after",
+            runValidators: true
+        }
+    );
+
+    return updatedPackage;
+};
+
+// Deactivate or reactivate a package
+export const setPackageStatus = async (id, isActive) => {
+
+    const updatedPackage = await Package.findByIdAndUpdate(
+        id,
+        {
+            $set: { isActive }
+        },
+        {
+            returnDocument: "after",
+            runValidators: true
+        }
+    );
+
+    return updatedPackage;
+};
+
+
+// Fetch all packages for admin
+export const getAdminPackages = async () => {
+
+    const packages = await Package.find()
+        .sort({ createdAt: -1 })
+        .lean();
+
+    return packages;
+};
