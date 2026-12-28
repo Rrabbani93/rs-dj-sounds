@@ -1,15 +1,17 @@
 import express from "express";
 
-// Import routes
 import packageRoutes from "./modules/packages/package.routes.js";
 
-// Create Express application
+import errorHandler from "./middlewares/errorHandler.js";
+
+import AppError from "./utils/AppError.js";
+
 const app = express();
 
 // Parse incoming JSON
-app.use(express.json());
+app.use(express.json({ limit: "100kb" }));
 
-// Health check API
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -17,7 +19,15 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Package routes
+// API routes
 app.use("/api/packages", packageRoutes);
+
+// Handle unknown routes
+app.use((req, res, next) => {
+    next(new AppError("Route not found", 404));
+});
+
+// Global error handler
+app.use(errorHandler);
 
 export default app;

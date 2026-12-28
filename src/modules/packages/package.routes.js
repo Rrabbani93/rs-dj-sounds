@@ -10,24 +10,56 @@ import {
     getAdminPackagesController
 } from "./package.controller.js";
 
+import {
+    createPackageSchema,
+    updatePackageSchema,
+    packageIdSchema
+} from "./package.validation.js";
+
+import validate from "../../middlewares/validate.js";
+
 const router = express.Router();
 
-// Customer routes
+// Public routes
 router.get("/", getAllPackagesController);
 
 // Admin listing
 router.get("/admin", getAdminPackagesController);
 
-// Single active package
-router.get("/:id", getPackageByIdController);
+// Single package
+router.get(
+    "/:id",
+    validate(packageIdSchema, "params"),
+    getPackageByIdController
+);
 
-// Admin management routes
-router.post("/", createPackageController);
+// Create package
+router.post(
+    "/",
+    validate(createPackageSchema),
+    createPackageController
+);
 
-router.patch("/:id", updatePackageController);
+// Update package
+router.patch(
+    "/:id",
+    validate(packageIdSchema, "params"),
+    validate(updatePackageSchema),
+    updatePackageController
+);
 
-router.delete("/:id", deactivatePackageController);
+// Deactivate package
+router.delete(
+    "/:id",
+    validate(packageIdSchema, "params"),
+    deactivatePackageController
+);
 
-router.patch("/:id/activate", activatePackageController);
+// Reactivate package
+router.patch(
+    "/:id/activate",
+    validate(packageIdSchema, "params"),
+    activatePackageController
+);
 
 export default router;
