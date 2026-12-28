@@ -1,29 +1,23 @@
 import express from "express";
 
-// Create an Express application
+// Import routes
+import packageRoutes from "./modules/packages/package.routes.js";
+
+// Create Express application
 const app = express();
 
-// Parse incoming JSON request bodies
+// Parse incoming JSON
 app.use(express.json());
 
-//temporay data for testing
-app.post("/test", (req, res) => {
-
-    console.log(req.body);
-
-    res.status(200).json({
-        success: true,
-        receivedData: req.body
-    });
-
-});
 // Health check API
-app.get("/health", (req, res) => {
+app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
-        message: "RS DJ Sounds server is running"
+        message: "RS DJ Sounds API is running"
     });
 });
 
-// Export the application
+// Package routes
+app.use("/api/packages", packageRoutes);
+
 export default app;
