@@ -5,6 +5,7 @@ import packageRoutes from "./modules/packages/package.routes.js";
 import errorHandler from "./middlewares/errorHandler.js";
 
 import AppError from "./utils/AppError.js";
+import addonRoutes from "./modules/addons/addon.routes.js";
 
 const app = express();
 
@@ -22,6 +23,9 @@ app.get("/api/health", (req, res) => {
 // API routes
 app.use("/api/packages", packageRoutes);
 
+
+app.use("/api/addons", addonRoutes);
+
 // Handle unknown routes
 app.use((req, res, next) => {
     next(new AppError("Route not found", 404));
@@ -30,4 +34,4 @@ app.use((req, res, next) => {
 // Global error handler
 app.use(errorHandler);
 
-export default app;
+export default app;wrtj-uisjb   
